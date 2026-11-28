@@ -1,6 +1,6 @@
 <?php
 /**
- * Power Partner NFC - Yonetim ve Isletme Giris Paneli
+ * SDD NFC - Yonetim ve Isletme Giris Paneli
  * Brute-Force Korumasi, Google OAuth Entegrasyonu ve Kurumsal Guvenlik Standartlari
  */
 
@@ -41,7 +41,7 @@ if (isset($_SESSION[$lockKey]) && $_SESSION[$lockKey] > time()) {
 }
 
 // FORM GONDERIMI (POST)
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$isLocked) {
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && !$isLocked) {
     if (!verify_csrf()) {
         $error = 'Güvenlik doğrulaması başarısız oldu (CSRF). Lütfen formu tekrar gönderin.';
     } else {

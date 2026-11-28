@@ -22,7 +22,7 @@ Bu proje **PHP 8.x + Apache + MySQL** mimarisi kullanır. Sunucuda dosya yüklem
 ### Adım 1: Hesap ve Alan Adı Açma
 1. [InfinityFree](https://www.infinityfree.com/) sitesine gidin ve ücretsiz hesap açın (kredi kartı istemez).
 2. **Create Account** butonuna tıklayın:
-   - İster ücretsiz bir subdomain seçin (Örn: `powerpartner.great-site.net` veya `nfcpanel.rf.gd`),
+   - İster ücretsiz bir subdomain seçin (Örn: `sdd-nfc.great-site.net` veya `nfcpanel.rf.gd`),
    - İsterseniz sahip olduğunuz özel bir alan adını bağlayın.
 3. Hesabınız saniyeler içinde aktifleşecektir.
 
@@ -81,11 +81,11 @@ Kullanıcıların panel giriş ekranında "Google ile Giriş Yap" butonunu kulla
 
 1. **Google Cloud Console'a Girin:**
    - [Google Cloud Console](https://console.cloud.google.com/) adresini açın ve Google hesabınızla giriş yapın.
-   - Üst menüden **Select a Project > New Project (Yeni Proje)** deyin. Proje adı: `Power Partner NFC`.
+   - Üst menüden **Select a Project > New Project (Yeni Proje)** deyin. Proje adı: `SDD NFC`.
 2. **OAuth Onay Ekranını Yapılandırın:**
    - Sol menüden **APIs & Services (API'ler ve Hizmetler) > OAuth consent screen (OAuth izin ekranı)** sekmesine gelin.
    - User Type: **External (Harici)** seçin ve **Create** butonuna basın.
-   - **App name:** `Power Partner NFC`
+   - **App name:** `SDD NFC`
    - **User support email:** Kendi e-postanızı seçin.
    - **Developer contact information:** Kendi e-postanızı girin.
    - **Save and Continue** diyerek Scopes (Kapsamlar) adımına geçin.
@@ -134,7 +134,7 @@ NFC kartına veya masa etiketine dokunan müşterilerin anında işletmenizin 5 
 Telefonunuzdaki ücretsiz **NFC Tools** uygulaması (Android & iOS) ile etiketlere yazılacak standart format:
 - **Record Tipi:** URL / URI
 - **Yazılacak Adres:** `https://sizin-siteniz.com/t/{ETIKET_KODU}`
-- **Örnek:** `https://powerpartner.great-site.net/t/ABC123`
+- **Örnek:** `https://sdd-nfc.great-site.net/t/ABC123`
 - Etiketi telefonunuza yaklaştırıp **Write** dediğinizde 1 saniyede yazım tamamlanır.
 
 

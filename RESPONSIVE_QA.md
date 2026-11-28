@@ -10,7 +10,7 @@
 - Admin sidebar becomes an off-canvas menu at <= 992px.
 - Admin content/topbar spacing is reduced at <= 768px and <= 480px.
 - Tables are horizontally scrollable on narrow screens.
-- Power Partner logo now uses a dedicated emblem-only image in compact locations.
+- SDD logo now uses a dedicated emblem-only image in compact locations.
 
 ## Logo standard (Giriş Ekranı Rozet Uyarlaması)
 - Tüm platformda giriş ekranındaki (`auth/login.php`) özgün dairesel marka rozeti standardı uygulandı:
