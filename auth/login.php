@@ -25,8 +25,8 @@ $clientIp = $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1';
 $lockKey = 'login_lock_' . md5($clientIp);
 $attemptsKey = 'login_attempts_' . md5($clientIp);
 
-// Kilit acma parametresi (?unlock=1)
-if (isset($_GET['unlock'])) {
+// Kilit acma parametresi (?unlock=1) - Sadece yerel gelistirici modunda (APP_DEBUG=true)
+if (isset($_GET['unlock']) && APP_DEBUG) {
     unset($_SESSION[$lockKey], $_SESSION[$attemptsKey]);
     header("Location: " . strtok($_SERVER['REQUEST_URI'], '?'));
     exit;
@@ -35,7 +35,8 @@ if (isset($_GET['unlock'])) {
 $isLocked = false;
 if (isset($_SESSION[$lockKey]) && $_SESSION[$lockKey] > time()) {
     $remainingMinutes = (int)ceil(($_SESSION[$lockKey] - time()) / 60);
-    $error = "Güvenlik Uyarısı: Çok fazla başarısız giriş denemesi yapıldı. Hesabınız {$remainingMinutes} dakika süreyle geçici olarak korumaya alınmıştır. <br><a href='?unlock=1' style='color:#38bdf8; font-weight:600; text-decoration:underline; display:inline-block; margin-top:0.4rem;'>Kilidi Şimdi Kaldır</a>";
+    $unlockHelp = APP_DEBUG ? " <br><a href='?unlock=1' style='color:#38bdf8; font-weight:600; text-decoration:underline; display:inline-block; margin-top:0.4rem;'>Kilidi Şimdi Kaldır (Geliştirici Modu)</a>" : "";
+    $error = "Güvenlik Uyarısı: Çok fazla başarısız giriş denemesi yapıldı. Hesabınız {$remainingMinutes} dakika süreyle geçici olarak korumaya alınmıştır." . $unlockHelp;
     $isLocked = true;
 }
 
