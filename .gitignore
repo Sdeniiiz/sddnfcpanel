@@ -1,0 +1,22 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Uploaded user content (keep folder structure and .htaccess)
+/uploads/business/logos/*
+!/uploads/business/logos/.gitkeep
+!/uploads/business/logos/ascor-medical*
+/uploads/business/covers/*
+!/uploads/business/covers/.gitkeep
+/uploads/business/campaigns/*
+!/uploads/business/campaigns/.gitkeep
+!/uploads/.htaccess
+
+# OS / Editor temporary files
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+

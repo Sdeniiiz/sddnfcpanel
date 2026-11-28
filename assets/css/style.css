@@ -1,0 +1,2776 @@
+/**
+ * NFC PANEL - Ana Stil Dosyasi (Vanilla CSS3)
+ * Modern SaaS & Mobil NFC Kart Temasi
+ */
+
+:root {
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --primary-light: #eef2ff;
+    --secondary: #06b6d4;
+    --secondary-hover: #0891b2;
+    --success: #10b981;
+    --success-light: #ecfdf5;
+    --warning: #f59e0b;
+    --warning-light: #fffbeb;
+    --danger: #ef4444;
+    --danger-light: #fef2f2;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-full: 9999px;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+    --transition: all 0.2s ease-in-out;
+}
+
+/* Temel Sifirlama */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text-main);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+a:hover {
+    color: var(--primary-hover);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Konteyner & Grid */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+}
+
+/* Butonlar */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: center;
+    white-space: nowrap;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
+}
+
+.btn-secondary {
+    background-color: var(--secondary);
+    color: #ffffff;
+}
+
+.btn-secondary:hover {
+    background-color: var(--secondary-hover);
+    color: #ffffff;
+}
+
+.btn-outline {
+    background-color: transparent;
+    border-color: var(--border);
+    color: var(--text-main);
+}
+
+.btn-outline:hover {
+    background-color: #f1f5f9;
+    border-color: #cbd5e1;
+    color: var(--text-main);
+}
+
+.btn-danger {
+    background-color: var(--danger);
+    color: #ffffff;
+}
+
+.btn-danger:hover {
+    background-color: #dc2626;
+    color: #ffffff;
+}
+
+.btn-success {
+    background-color: var(--success);
+    color: #ffffff;
+}
+
+.btn-success:hover {
+    background-color: #059669;
+    color: #ffffff;
+}
+
+.btn-sm {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+    border-radius: var(--radius-sm);
+}
+
+.btn-lg {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    border-radius: var(--radius-lg);
+}
+
+.btn-block {
+    display: flex;
+    width: 100%;
+}
+
+/* Rozetler (Badges) */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.65rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: var(--radius-full);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.badge-primary { background: var(--primary-light); color: var(--primary); }
+.badge-success { background: var(--success-light); color: var(--success); }
+.badge-warning { background: var(--warning-light); color: var(--warning); }
+.badge-danger  { background: var(--danger-light); color: var(--danger); }
+.badge-secondary { background: #f1f5f9; color: var(--text-muted); }
+
+/* Uyari Kutulari (Alerts) */
+.alert {
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-md);
+    margin-bottom: 1.25rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    border: 1px solid transparent;
+}
+
+.alert-success { background: var(--success-light); color: #065f46; border-color: #a7f3d0; }
+.alert-danger  { background: var(--danger-light); color: #991b1b; border-color: #fecaca; }
+.alert-warning { background: var(--warning-light); color: #92400e; border-color: #fde68a; }
+.alert-info    { background: var(--primary-light); color: #3730a3; border-color: #c7d2fe; }
+
+/* Kartlar */
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: 1.75rem;
+    transition: var(--transition);
+}
+
+.card:hover {
+    box-shadow: var(--shadow-md);
+}
+
+/* ================================================= */
+/* PUBLIC MARKETING LANDING PAGE STILLERI             */
+/* ================================================= */
+
+/* Header & Navigasyon */
+.navbar {
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -0.02em;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Hero Bolumu */
+.hero {
+    padding: 5rem 0 6rem;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(circle at top right, #e0e7ff 0%, #f8fafc 60%);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3.5rem;
+    align-items: center;
+}
+
+.hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--primary-light);
+    color: var(--primary);
+    padding: 0.4rem 0.9rem;
+    border-radius: var(--radius-full);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+}
+
+.hero-title {
+    font-size: 3.25rem;
+    line-height: 1.15;
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+}
+
+.hero-title span {
+    color: var(--primary);
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    max-width: 540px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* Mockup Telefon ve NFC Dalgasi */
+.phone-mockup-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.phone-mockup {
+    width: 300px;
+    height: 580px;
+    background: #0f172a;
+    border-radius: 40px;
+    padding: 12px;
+    box-shadow: var(--shadow-xl), 0 0 50px rgba(79, 70, 229, 0.2);
+    position: relative;
+    border: 4px solid #334155;
+}
+
+.phone-screen {
+    width: 100%;
+    height: 100%;
+    background: #ffffff;
+    border-radius: 30px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 1rem;
+    position: relative;
+}
+
+.nfc-wave-signal {
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 25px rgba(79, 70, 229, 0.4);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-align: center;
+    animation: pulse 2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+}
+
+/* Adimlar (Nasil Calisir) */
+.section {
+    padding: 5rem 0;
+}
+
+.section-header {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 3.5rem;
+}
+
+.section-title {
+    font-size: 2.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+}
+
+.section-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+}
+
+.step-card {
+    text-align: center;
+    position: relative;
+    padding: 2rem;
+}
+
+.step-number {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: var(--primary-light);
+    color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    font-weight: 800;
+    margin-bottom: 1.25rem;
+}
+
+.step-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.step-desc {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* Ozellikler Kutulari */
+.feature-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    transition: var(--transition);
+}
+
+.feature-card:hover {
+    border-color: #cbd5e1;
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.feature-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: var(--radius-md);
+    background: var(--primary-light);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+}
+
+.feature-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.feature-desc {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+}
+
+/* Fiyatlandirma Tablolari */
+.pricing-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem 2rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.pricing-card.popular {
+    border-color: var(--primary);
+    box-shadow: 0 10px 30px rgba(79, 70, 229, 0.15);
+}
+
+.pricing-card.popular .popular-tag {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--primary);
+    color: #ffffff;
+    padding: 0.3rem 1rem;
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.pricing-name {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.pricing-price {
+    font-size: 2.75rem;
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 1.5rem;
+}
+
+.pricing-price span {
+    font-size: 1rem;
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+.pricing-features {
+    list-style: none;
+    margin-bottom: 2rem;
+    flex-grow: 1;
+}
+
+.pricing-features li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0;
+    font-size: 0.95rem;
+    color: #334155;
+}
+
+.pricing-features li svg {
+    color: var(--success);
+    flex-shrink: 0;
+}
+
+/* SSS Accordion */
+.faq-item {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    margin-bottom: 1rem;
+    overflow: hidden;
+}
+
+.faq-question {
+    padding: 1.25rem 1.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.faq-answer {
+    padding: 0 1.5rem 1.25rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* Footer */
+.footer {
+    background-color: #0f172a;
+    color: #94a3b8;
+    padding: 4rem 0 2rem;
+    border-top: 1px solid #1e293b;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+.footer-brand {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 1rem;
+}
+
+.footer-col h4 {
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 0.75rem;
+}
+
+.footer-col ul li a {
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+
+.footer-col ul li a:hover {
+    color: #ffffff;
+}
+
+.footer-bottom {
+    padding-top: 2rem;
+    border-top: 1px solid #1e293b;
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+/* ================================================= */
+/* MOBIL NFC DIJITAL KART SAYFASI (/t/{tag_code})    */
+/* ================================================= */
+
+.nfc-page-body {
+    background: #f1f5f9;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 0;
+}
+
+.nfc-card-wrapper {
+    width: 100%;
+    max-width: 480px;
+    background: #ffffff;
+    min-height: 100vh;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.nfc-cover-photo {
+    width: 100%;
+    height: 160px;
+    background: linear-gradient(135deg, var(--business-color, var(--primary)), #1e1b4b);
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.nfc-profile-area {
+    padding: 0 1.5rem 1rem;
+    text-align: center;
+    margin-top: -55px;
+}
+
+.nfc-avatar {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 4px solid #ffffff;
+    box-shadow: var(--shadow-md);
+    margin: 0 auto 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.nfc-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.nfc-avatar-placeholder {
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: var(--business-color, var(--primary));
+}
+
+.nfc-biz-title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--text-main);
+    line-height: 1.25;
+    margin-bottom: 0.35rem;
+}
+
+.nfc-biz-category {
+    display: inline-block;
+    background: #f1f5f9;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.2rem 0.75rem;
+    border-radius: var(--radius-full);
+    margin-bottom: 0.6rem;
+}
+
+.nfc-biz-desc {
+    font-size: 0.9rem;
+    color: #475569;
+    margin-bottom: 1.25rem;
+    line-height: 1.4;
+}
+
+/* Aksiyon Butonlari */
+.nfc-actions-container {
+    padding: 0 1.25rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.nfc-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 1.05rem 1.25rem;
+    border-radius: var(--radius-lg);
+    background: #ffffff;
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    font-weight: 600;
+    font-size: 1rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+    transition: var(--transition);
+    cursor: pointer;
+    text-align: left;
+}
+
+.nfc-btn:hover, .nfc-btn:active {
+    border-color: var(--business-color, var(--primary));
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.nfc-btn-content {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+}
+
+.nfc-btn-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Buton Renk Varyasyonlari */
+.nfc-btn-google { border-left: 4px solid #ea4335; }
+.nfc-btn-google .nfc-btn-icon { background: #fef2f2; color: #ea4335; }
+
+.nfc-btn-instagram { border-left: 4px solid #e1306c; }
+.nfc-btn-instagram .nfc-btn-icon { background: #fdf2f8; color: #e1306c; }
+
+.nfc-btn-whatsapp { border-left: 4px solid #25d366; }
+.nfc-btn-whatsapp .nfc-btn-icon { background: #ecfdf5; color: #25d366; }
+
+.nfc-btn-website { border-left: 4px solid var(--primary); }
+.nfc-btn-website .nfc-btn-icon { background: var(--primary-light); color: var(--primary); }
+
+.nfc-btn-directions { border-left: 4px solid #3b82f6; }
+.nfc-btn-directions .nfc-btn-icon { background: #eff6ff; color: #3b82f6; }
+
+.nfc-btn-campaigns { border-left: 4px solid #f59e0b; }
+.nfc-btn-campaigns .nfc-btn-icon { background: #fffbeb; color: #f59e0b; }
+
+.nfc-btn-about { border-left: 4px solid #64748b; }
+.nfc-btn-about .nfc-btn-icon { background: #f8fafc; color: #64748b; }
+
+.nfc-footer-branding {
+    margin-top: auto;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    font-size: 0.78rem;
+    color: #94a3b8;
+    border-top: 1px solid var(--border);
+}
+
+.nfc-footer-branding a {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* Responsive Kurallar */
+@media (max-width: 992px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    .hero-subtitle {
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .hero-buttons {
+        justify-content: center;
+    }
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+    .hero-title {
+        font-size: 2.35rem;
+    }
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================================
+   NFC DİJİTAL KART - DÜZELTME VE MODAL STİLLERİ
+   ========================================================= */
+
+/* NFC sayfasında yatay taşmayı engelle */
+html {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body.nfc-page-body {
+    width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+}
+
+/* NFC kartının kendisi */
+.nfc-card-wrapper {
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+/* Kapak görseli */
+.nfc-cover-photo {
+    width: 100%;
+    height: 170px;
+    flex-shrink: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Profil alanı */
+.nfc-profile-area {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 0 1.25rem 1rem;
+    margin-top: -55px;
+    text-align: center;
+}
+
+/* Avatar */
+.nfc-avatar {
+    position: relative;
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 0.75rem;
+    flex-shrink: 0;
+}
+
+/* Logo */
+.nfc-avatar img {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* İşletme adı */
+.nfc-biz-title {
+    width: 100%;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+/* Açıklama */
+.nfc-biz-desc {
+    width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+/* Buton alanı */
+.nfc-actions-container {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+    overflow: hidden;
+}
+
+/* NFC butonlarının varsayılan browser görünümünü sıfırla */
+button.nfc-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    font-family: inherit;
+    margin: 0;
+}
+
+/* NFC buton içeriğinin taşmasını engelle */
+.nfc-btn-content {
+    min-width: 0;
+    flex: 1;
+}
+
+.nfc-btn-content > div:last-child {
+    min-width: 0;
+    overflow: hidden;
+}
+
+/* Buton başlıklarının taşmasını engelle */
+.nfc-btn-content > div:last-child > div {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+/* Buton alt açıklamaları */
+.nfc-btn-content small {
+    display: block;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+/* Sağ ok ikonunun sabit kalması */
+.nfc-btn > svg {
+    flex-shrink: 0;
+    margin-left: 0.75rem;
+}
+
+/* Telefon butonu */
+.nfc-actions-container .btn-block {
+    min-width: 0;
+    overflow: hidden;
+    white-space: normal;
+}
+
+.nfc-actions-container .btn-block span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+/* =========================================================
+   MODAL SİSTEMİ
+   ========================================================= */
+
+/* Modalın kendisi başlangıçta gizli */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 1rem;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    background: rgba(15, 23, 42, 0.65);
+    
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    
+    transition:
+        opacity 0.2s ease,
+        visibility 0.2s ease;
+    
+    z-index: 9999;
+    
+    overflow-y: auto;
+}
+
+/* JavaScript .active eklediğinde modal görünür */
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* Modal kutusu */
+.modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    max-height: calc(100vh - 2rem);
+    
+    background: #ffffff;
+    border-radius: var(--radius-lg);
+    
+    box-shadow: var(--shadow-xl);
+    
+    display: flex;
+    flex-direction: column;
+    
+    overflow: hidden;
+    
+    transform: translateY(15px) scale(0.98);
+    transition: transform 0.2s ease;
+}
+
+/* Modal açıldığında animasyon */
+.modal-overlay.active .modal-content {
+    transform: translateY(0) scale(1);
+}
+
+/* Modal başlığı */
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    
+    gap: 1rem;
+    
+    padding: 1.15rem 1.25rem;
+    
+    border-bottom: 1px solid var(--border);
+    
+    flex-shrink: 0;
+}
+
+/* Modal başlık yazısı */
+.modal-title {
+    margin: 0;
+    padding: 0;
+    
+    font-size: 1.05rem;
+    line-height: 1.3;
+    font-weight: 700;
+    color: var(--text-main);
+    
+    overflow-wrap: anywhere;
+}
+
+/* Modal kapatma butonu */
+.modal-close {
+    appearance: none;
+    -webkit-appearance: none;
+    
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    padding: 0;
+    margin: 0;
+    
+    border: 0;
+    border-radius: 50%;
+    
+    background: #f1f5f9;
+    color: #64748b;
+    
+    font-family: Arial, sans-serif;
+    font-size: 1.5rem;
+    line-height: 1;
+    
+    cursor: pointer;
+    
+    transition: var(--transition);
+}
+
+.modal-close:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+/* Modal gövdesi */
+.modal-body {
+    padding: 1.25rem;
+    overflow-y: auto;
+    overflow-x: hidden;
+    
+    flex: 1;
+    
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Modal alt bölümü */
+.modal-footer {
+    padding: 1rem 1.25rem;
+    
+    border-top: 1px solid var(--border);
+    
+    background: #ffffff;
+    
+    flex-shrink: 0;
+}
+
+/* Modal içindeki görseller */
+.modal-body img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+/* =========================================================
+   NFC MOBİL EKRAN
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    .nfc-page-body {
+        display: block;
+        padding: 0;
+        background: #ffffff;
+    }
+
+    .nfc-card-wrapper {
+        width: 100%;
+        max-width: 480px;
+        min-height: 100vh;
+        box-shadow: none;
+    }
+
+    .nfc-cover-photo {
+        height: 155px;
+    }
+
+    .nfc-profile-area {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .nfc-biz-title {
+        font-size: 1.3rem;
+    }
+
+    .nfc-biz-desc {
+        font-size: 0.88rem;
+    }
+
+    .nfc-actions-container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+        gap: 0.75rem;
+    }
+
+    .nfc-btn {
+        padding: 0.95rem 1rem;
+        font-size: 0.95rem;
+    }
+
+    .nfc-btn-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .modal-overlay {
+        padding: 0.75rem;
+        align-items: flex-end;
+    }
+
+    .modal-content {
+        max-height: calc(100vh - 1.5rem);
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+}
+
+/* Çok küçük ekranlar */
+@media (max-width: 360px) {
+
+    .nfc-btn-content {
+        gap: 0.65rem;
+    }
+
+    .nfc-btn-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .nfc-btn {
+        padding: 0.85rem;
+    }
+
+    .nfc-profile-area {
+        padding-left: 0.85rem;
+        padding-right: 0.85rem;
+    }
+
+    .nfc-actions-container {
+        padding-left: 0.85rem;
+        padding-right: 0.85rem;
+    }
+}
+
+/* Masaüstünde kartın çevresini göster */
+@media (min-width: 481px) {
+
+    .nfc-page-body {
+        padding: 20px 0;
+        align-items: flex-start;
+    }
+
+    .nfc-card-wrapper {
+        min-height: calc(100vh - 40px);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+    }
+}
+/* =========================================================
+   NFC BUTONLARI - PREMIUM / MARKA RENKLERİ
+   ========================================================= */
+
+/* Genel buton görünümü */
+.nfc-btn {
+    position: relative;
+    overflow: hidden;
+    border: none;
+    border-radius: 16px;
+    min-height: 64px;
+    padding: 1rem 1.2rem;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        filter 0.2s ease;
+}
+
+/* Butonun üzerine gelindiğinde */
+.nfc-btn:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.05);
+}
+
+/* Tıklama */
+.nfc-btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* Hafif parlama efekti */
+.nfc-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 80%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,0.22),
+        transparent
+    );
+    transform: skewX(-20deg);
+    transition: left 0.6s ease;
+}
+
+.nfc-btn:hover::before {
+    left: 140%;
+}
+
+
+/* =========================================================
+   GOOGLE YORUMLAR
+   ========================================================= */
+
+.nfc-btn-google {
+    background: linear-gradient(
+        135deg,
+        #4285F4 0%,
+        #34A853 35%,
+        #FBBC05 68%,
+        #EA4335 100%
+    );
+
+    box-shadow:
+        0 8px 20px rgba(66, 133, 244, 0.28);
+}
+
+.nfc-btn-google:hover {
+    box-shadow:
+        0 12px 28px rgba(66, 133, 244, 0.38);
+}
+
+
+/* =========================================================
+   INSTAGRAM
+   ========================================================= */
+
+.nfc-btn-instagram {
+    background: linear-gradient(
+        135deg,
+        #833AB4 0%,
+        #C13584 35%,
+        #E1306C 60%,
+        #FD1D1D 78%,
+        #FCAF45 100%
+    );
+
+    box-shadow:
+        0 8px 20px rgba(225, 48, 108, 0.28);
+}
+
+.nfc-btn-instagram:hover {
+    box-shadow:
+        0 12px 28px rgba(225, 48, 108, 0.40);
+}
+
+
+/* =========================================================
+   WHATSAPP
+   ========================================================= */
+
+.nfc-btn-whatsapp {
+    background: linear-gradient(
+        135deg,
+        #25D366,
+        #128C7E
+    );
+
+    box-shadow:
+        0 8px 20px rgba(37, 211, 102, 0.28);
+}
+
+.nfc-btn-whatsapp:hover {
+    box-shadow:
+        0 12px 28px rgba(37, 211, 102, 0.40);
+}
+
+
+/* =========================================================
+   WEB SİTESİ
+   ========================================================= */
+
+.nfc-btn-website {
+    background: linear-gradient(
+        135deg,
+        #2563EB,
+        #4F46E5
+    );
+
+    box-shadow:
+        0 8px 20px rgba(37, 99, 235, 0.28);
+}
+
+.nfc-btn-website:hover {
+    box-shadow:
+        0 12px 28px rgba(37, 99, 235, 0.40);
+}
+
+
+/* =========================================================
+   YOL TARİFİ
+   ========================================================= */
+
+.nfc-btn-directions {
+    background: linear-gradient(
+        135deg,
+        #0EA5E9,
+        #10B981
+    );
+
+    box-shadow:
+        0 8px 20px rgba(14, 165, 233, 0.28);
+}
+
+.nfc-btn-directions:hover {
+    box-shadow:
+        0 12px 28px rgba(14, 165, 233, 0.40);
+}
+
+
+/* =========================================================
+   KAMPANYALAR
+   ========================================================= */
+
+.nfc-btn-campaigns {
+    background: linear-gradient(
+        135deg,
+        #F97316,
+        #EC4899
+    );
+
+    box-shadow:
+        0 8px 20px rgba(236, 72, 153, 0.28);
+}
+
+.nfc-btn-campaigns:hover {
+    box-shadow:
+        0 12px 28px rgba(236, 72, 153, 0.40);
+}
+
+
+/* =========================================================
+   HAKKIMIZDA
+   ========================================================= */
+
+.nfc-btn-about {
+    background: linear-gradient(
+        135deg,
+        #475569,
+        #1E293B
+    );
+
+    box-shadow:
+        0 8px 20px rgba(30, 41, 59, 0.25);
+}
+
+.nfc-btn-about:hover {
+    box-shadow:
+        0 12px 28px rgba(30, 41, 59, 0.38);
+}
+
+
+/* =========================================================
+   BUTON İKONLARI
+   ========================================================= */
+
+.nfc-btn-icon {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: rgba(255, 255, 255, 0.18);
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    flex-shrink: 0;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease;
+}
+
+.nfc-btn:hover .nfc-btn-icon {
+    transform: scale(1.08) rotate(-3deg);
+    background: rgba(255, 255, 255, 0.25);
+}
+
+
+/* =========================================================
+   BUTON YAZILARI
+   ========================================================= */
+
+.nfc-btn-content {
+    flex: 1;
+    text-align: left;
+    margin-left: 12px;
+}
+
+.nfc-btn-title {
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.nfc-btn-description {
+    margin-top: 3px;
+    font-size: 11px;
+    opacity: 0.85;
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   SAĞ TARAFTAKİ OK
+   ========================================================= */
+
+.nfc-btn-arrow {
+    width: 32px;
+    height: 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.15);
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease;
+}
+
+.nfc-btn:hover .nfc-btn-arrow {
+    transform: translateX(4px);
+    background: rgba(255, 255, 255, 0.25);
+}
+
+
+/* =========================================================
+   MOBİL
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    .nfc-btn {
+        min-height: 62px;
+        border-radius: 15px;
+    }
+
+    .nfc-btn-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .nfc-btn-title {
+        font-size: 14px;
+    }
+
+    .nfc-btn-description {
+        font-size: 10px;
+    }
+}
+.nfc-actions-container {
+    gap: 0.7rem;
+}
+
+.nfc-btn {
+    min-height: 68px;
+}
+
+.nfc-btn-content {
+    padding-right: 8px;
+}
+
+.nfc-btn-title {
+    font-size: 15px;
+    letter-spacing: -0.1px;
+}
+
+.nfc-btn-description {
+    font-size: 11px;
+    margin-top: 4px;
+}
+/* =========================================================
+   NFC DİJİTAL KART - PROFESYONEL RENK SİSTEMİ
+   ========================================================= */
+
+:root {
+    /* -----------------------------------------------------
+       1. KURUMSAL GÜVEN
+       Teknoloji / Finans / Profesyonel Hizmetler
+       ----------------------------------------------------- */
+    --palette-corporate-primary: #0052CC;
+    --palette-corporate-action: #00875A;
+    --palette-corporate-bg: #F4F5F7;
+    --palette-corporate-text: #172B4D;
+
+    /* -----------------------------------------------------
+       2. DİNAMİK & MODERN
+       Girişim / Pazarlama / Sosyal Medya
+       ----------------------------------------------------- */
+    --palette-modern-primary: #6366F1;
+    --palette-modern-action: #F97316;
+    --palette-modern-bg: #F8FAFC;
+    --palette-modern-text: #0F172A;
+
+    /* -----------------------------------------------------
+       3. PREMIUM & PRESTİJ
+       Lüks / Danışmanlık / Restoran / Otel
+       ----------------------------------------------------- */
+    --palette-premium-primary: #1E293B;
+    --palette-premium-action: #D97706;
+    --palette-premium-bg: #FFFFFF;
+    --palette-premium-text: #334155;
+
+    /* -----------------------------------------------------
+       NFC GENEL
+       ----------------------------------------------------- */
+    --nfc-page-bg: #F8FAFC;
+    --nfc-card-bg: #FFFFFF;
+    --nfc-text: #0F172A;
+    --nfc-muted: #64748B;
+    --nfc-border: #E2E8F0;
+}
+
+
+/* =========================================================
+   NFC SAYFA
+   ========================================================= */
+
+.nfc-page-body {
+    background: var(--nfc-page-bg);
+    color: var(--nfc-text);
+}
+
+
+/* =========================================================
+   NFC ANA KART
+   ========================================================= */
+
+.nfc-card-wrapper {
+    background: var(--nfc-card-bg);
+    color: var(--nfc-text);
+}
+
+
+/* =========================================================
+   PROFİL ALANI
+   ========================================================= */
+
+.nfc-biz-title {
+    color: var(--nfc-text);
+    font-weight: 800;
+    letter-spacing: -0.4px;
+}
+
+.nfc-biz-category {
+    color: var(--nfc-muted);
+    font-weight: 600;
+}
+
+.nfc-biz-desc {
+    color: #475569;
+}
+
+
+/* =========================================================
+   AKSİYON KARTLARI
+   ========================================================= */
+
+.nfc-actions-container {
+    gap: 0.75rem;
+}
+
+
+/* Genel aksiyon kartı */
+
+.nfc-btn {
+    position: relative;
+    overflow: hidden;
+
+    min-height: 70px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+
+    padding: 0.85rem 1rem;
+
+    border: none;
+    border-radius: 16px;
+
+    color: #FFFFFF !important;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        filter 0.2s ease;
+}
+
+
+/* Hover */
+
+.nfc-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.04);
+}
+
+
+/* Tıklama */
+
+.nfc-btn:active {
+    transform: scale(0.98);
+}
+
+
+/* =========================================================
+   BUTON İÇERİĞİ
+   ========================================================= */
+
+.nfc-btn-content {
+    display: flex;
+    align-items: center;
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+
+/* İkon */
+
+.nfc-btn-icon {
+    width: 44px;
+    height: 44px;
+
+    min-width: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 13px;
+
+    background: rgba(255,255,255,0.18);
+
+    color: #FFFFFF;
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease;
+}
+
+
+.nfc-btn:hover .nfc-btn-icon {
+    transform: scale(1.08);
+
+    background: rgba(255,255,255,0.25);
+}
+
+
+/* Başlık + açıklama alanı */
+
+.nfc-btn-content > div:last-child {
+    margin-left: 12px;
+
+    min-width: 0;
+}
+
+
+/* Başlık */
+
+.nfc-btn-content > div:last-child > div {
+    color: #FFFFFF;
+
+    font-size: 15px;
+    font-weight: 800;
+
+    line-height: 1.25;
+
+    letter-spacing: -0.1px;
+}
+
+
+/* Açıklama */
+
+.nfc-btn small {
+    display: block;
+
+    margin-top: 4px;
+
+    color: rgba(255,255,255,0.82) !important;
+
+    font-size: 11px !important;
+
+    line-height: 1.25;
+
+    font-weight: 500 !important;
+}
+
+
+/* Sağ ok */
+
+.nfc-btn > svg {
+    flex-shrink: 0;
+
+    width: 20px;
+    height: 20px;
+
+    margin-left: 10px;
+
+    color: rgba(255,255,255,0.85);
+
+    transition:
+        transform 0.2s ease,
+        color 0.2s ease;
+}
+
+
+.nfc-btn:hover > svg {
+    transform: translateX(4px);
+
+    color: #FFFFFF;
+}
+
+
+/* =========================================================
+   GOOGLE
+   Kurumsal + Google renkleri
+   ========================================================= */
+
+.nfc-btn-google {
+    background:
+        linear-gradient(
+            135deg,
+            #0052CC 0%,
+            #4285F4 100%
+        );
+
+    box-shadow:
+        0 8px 22px rgba(0,82,204,0.20);
+}
+
+
+.nfc-btn-google:hover {
+    box-shadow:
+        0 12px 28px rgba(0,82,204,0.30);
+}
+
+
+/* =========================================================
+   INSTAGRAM
+   ========================================================= */
+
+.nfc-btn-instagram {
+    background:
+        linear-gradient(
+            135deg,
+            #833AB4 0%,
+            #C13584 35%,
+            #E1306C 65%,
+            #FCAF45 100%
+        );
+
+    box-shadow:
+        0 8px 22px rgba(193,53,132,0.22);
+}
+
+
+.nfc-btn-instagram:hover {
+    box-shadow:
+        0 12px 30px rgba(193,53,132,0.32);
+}
+
+
+/* =========================================================
+   WHATSAPP
+   ========================================================= */
+
+.nfc-btn-whatsapp {
+    background:
+        linear-gradient(
+            135deg,
+            #00875A 0%,
+            #25D366 100%
+        );
+
+    box-shadow:
+        0 8px 22px rgba(0,135,90,0.22);
+}
+
+
+.nfc-btn-whatsapp:hover {
+    box-shadow:
+        0 12px 28px rgba(0,135,90,0.32);
+}
+
+
+/* =========================================================
+   WEB SİTESİ
+   Kurumsal Mavi
+   ========================================================= */
+
+.nfc-btn-website {
+    background:
+        linear-gradient(
+            135deg,
+            #0052CC 0%,
+            #2563EB 100%
+        );
+
+    box-shadow:
+        0 8px 22px rgba(0,82,204,0.20);
+}
+
+
+.nfc-btn-website:hover {
+    box-shadow:
+        0 12px 28px rgba(0,82,204,0.30);
+}
+
+
+/* =========================================================
+   YOL TARİFİ
+   Modern Yeşil / Mavi
+   ========================================================= */
+
+.nfc-btn-directions {
+    background:
+        linear-gradient(
+            135deg,
+            #00875A 0%,
+            #0EA5E9 100%
+        );
+
+    box-shadow:
+        0 8px 22px rgba(0,135,90,0.20);
+}
+
+
+.nfc-btn-directions:hover {
+    box-shadow:
+        0 12px 28px rgba(0,135,90,0.30);
+}
+
+
+/* =========================================================
+   KAMPANYALAR
+   Dinamik Turuncu
+   ========================================================= */
+
+.nfc-btn-campaigns {
+    background:
+        linear-gradient(
+            135deg,
+            #F97316 0%,
+            #D97706 100%
+        );
+
+    box-shadow:
+        0 8px 22px rgba(249,115,22,0.25);
+}
+
+
+.nfc-btn-campaigns:hover {
+    box-shadow:
+        0 12px 30px rgba(249,115,22,0.35);
+}
+
+
+/* =========================================================
+   HAKKIMIZDA
+   Premium Lacivert
+   ========================================================= */
+
+.nfc-btn-about {
+    background:
+        linear-gradient(
+            135deg,
+            #1E293B 0%,
+            #334155 100%
+        );
+
+    box-shadow:
+        0 8px 22px rgba(30,41,59,0.20);
+}
+
+
+.nfc-btn-about:hover {
+    box-shadow:
+        0 12px 28px rgba(30,41,59,0.30);
+}
+
+
+/* =========================================================
+   TELEFON BUTONU
+   ========================================================= */
+
+.nfc-actions-container .btn-outline {
+    min-height: 58px;
+
+    border: 1px solid #CBD5E1;
+
+    background: #FFFFFF;
+
+    color: #172B4D;
+
+    font-weight: 700;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+.nfc-actions-container .btn-outline:hover {
+    background: #F4F5F7;
+
+    border-color: #0052CC;
+
+    color: #0052CC;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   KAPAK / PROFİL AYRIMI
+   ========================================================= */
+
+.nfc-profile-area {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* Avatar */
+
+.nfc-avatar {
+    border: 4px solid #FFFFFF;
+
+    box-shadow:
+        0 8px 24px rgba(15,23,42,0.16);
+}
+
+
+/* =========================================================
+   ALT MARKALAMA
+   ========================================================= */
+
+.nfc-footer-branding {
+    color: #64748B;
+
+    font-size: 11px;
+}
+
+
+.nfc-footer-branding a {
+    color: #0052CC;
+
+    font-weight: 700;
+
+    text-decoration: none;
+}
+
+
+.nfc-footer-branding a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+
+.modal-overlay {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 9999;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(15,23,42,0.60);
+
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+
+    opacity: 0;
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transition:
+        opacity 0.2s ease,
+        visibility 0.2s ease;
+}
+
+
+.modal-overlay.active {
+    opacity: 1;
+
+    visibility: visible;
+
+    pointer-events: auto;
+}
+
+
+.modal-content {
+    width: 100%;
+    max-width: 440px;
+
+    max-height: 90vh;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    background: #FFFFFF;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 25px 60px rgba(15,23,42,0.25);
+
+    transform: translateY(15px) scale(0.97);
+
+    transition:
+        transform 0.25s ease;
+}
+
+
+.modal-overlay.active .modal-content {
+    transform: translateY(0) scale(1);
+}
+
+
+.modal-header {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 18px 20px;
+
+    border-bottom: 1px solid #E2E8F0;
+}
+
+
+.modal-title {
+    margin: 0;
+
+    color: #172B4D;
+
+    font-size: 18px;
+
+    font-weight: 800;
+}
+
+
+.modal-close {
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: #F4F5F7;
+
+    color: #475569;
+
+    font-size: 24px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+.modal-close:hover {
+    background: #E2E8F0;
+
+    transform: rotate(90deg);
+}
+
+
+.modal-body {
+    padding: 20px;
+
+    overflow-y: auto;
+
+    color: #334155;
+
+    line-height: 1.6;
+}
+
+
+.modal-footer {
+    padding: 15px 20px;
+
+    border-top: 1px solid #E2E8F0;
+}
+
+
+/* =========================================================
+   KAMPANYA KARTLARI
+   ========================================================= */
+
+.modal-body > div[style*="background"] {
+    border: 1px solid #E2E8F0 !important;
+
+    background: #F8FAFC !important;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.modal-body > div[style*="background"]:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 20px rgba(15,23,42,0.08);
+}
+
+
+/* =========================================================
+   MOBİL OPTİMİZASYON
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    .nfc-actions-container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+
+        gap: 0.7rem;
+    }
+
+
+    .nfc-btn {
+        min-height: 68px;
+
+        padding: 0.8rem 0.9rem;
+
+        border-radius: 15px;
+    }
+
+
+    .nfc-btn-icon {
+        width: 42px;
+        height: 42px;
+
+        min-width: 42px;
+
+        border-radius: 12px;
+    }
+
+
+    .nfc-btn-content > div:last-child {
+        margin-left: 10px;
+    }
+
+
+    .nfc-btn-content > div:last-child > div {
+        font-size: 14px;
+    }
+
+
+    .nfc-btn small {
+        font-size: 10px !important;
+    }
+
+
+    .modal-overlay {
+        padding: 12px;
+    }
+
+
+    .modal-content {
+        max-height: 92vh;
+
+        border-radius: 18px;
+    }
+
+}
+
+
+/* =========================================================
+   ÇOK KÜÇÜK TELEFONLAR
+   ========================================================= */
+
+@media (max-width: 360px) {
+
+    .nfc-btn {
+        min-height: 64px;
+    }
+
+
+    .nfc-btn-icon {
+        width: 38px;
+        height: 38px;
+
+        min-width: 38px;
+    }
+
+
+    .nfc-btn-content > div:last-child > div {
+        font-size: 13px;
+    }
+
+
+    .nfc-btn small {
+        font-size: 9px !important;
+    }
+
+}
+
+
+/* =========================================================
+   NFC CANLI DEMO - PREMIUM MOBIL GORUNUM
+   ========================================================= */
+body.nfc-page-body {
+    background:
+        radial-gradient(circle at 15% 10%, rgba(79,70,229,.12), transparent 28%),
+        radial-gradient(circle at 90% 35%, rgba(6,182,212,.10), transparent 30%),
+        #eef2f7;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.nfc-card-wrapper {
+    min-height: 100svh;
+    max-width: 500px;
+    background: #fff;
+    box-shadow: 0 24px 70px rgba(15,23,42,.14);
+}
+
+.nfc-cover-photo {
+    height: 190px;
+    background-image:
+        linear-gradient(180deg, rgba(15,23,42,.03) 15%, rgba(15,23,42,.55) 100%),
+        linear-gradient(135deg, var(--business-color, #4f46e5), #0f172a);
+}
+
+.nfc-profile-area {
+    padding-bottom: 1.25rem;
+}
+
+.nfc-avatar {
+    width: 116px;
+    height: 116px;
+    border: 5px solid #fff;
+    box-shadow: 0 12px 32px rgba(15,23,42,.18);
+}
+
+.nfc-biz-title {
+    font-size: clamp(1.35rem, 5vw, 1.65rem);
+    letter-spacing: -.025em;
+}
+
+.nfc-biz-category {
+    background: color-mix(in srgb, var(--business-color, #4f46e5) 10%, #fff);
+    color: var(--business-color, #4f46e5);
+    border: 1px solid color-mix(in srgb, var(--business-color, #4f46e5) 18%, #fff);
+}
+
+.nfc-biz-desc {
+    max-width: 410px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.nfc-actions-container {
+    padding: .5rem 1.25rem 2.25rem;
+    gap: .75rem;
+}
+
+.nfc-btn {
+    min-height: 68px;
+    padding: .85rem 1rem;
+    border: 1px solid #e2e8f0;
+    border-left-width: 4px;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(15,23,42,.045);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.nfc-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(15,23,42,.09);
+}
+
+.nfc-btn:active {
+    transform: scale(.985);
+}
+
+.nfc-btn-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+}
+
+.nfc-footer-branding {
+    padding: 1.25rem 1rem 1.75rem;
+    background: #fafbfc;
+}
+
+@media (max-width: 520px) {
+    body.nfc-page-body {
+        background: #fff;
+    }
+    .nfc-card-wrapper {
+        box-shadow: none;
+    }
+    .nfc-cover-photo {
+        height: 180px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nfc-btn,
+    .modal-content,
+    .modal-overlay {
+        transition: none !important;
+    }
+}
+
+/* =========================================================
+   POWER PARTNER NFC BRAND LOGO STYLES
+   Tüm sitede giriş ekranı (auth/login.php) kurumsal logo standardı:
+   Dairesel rozet, turuncu vurgu çerçevesi ve yumuşak neon ışıltı.
+   ========================================================= */
+   .brand-logo-wrapper {
+    display: inline-block;
+            position: relative;
+            margin-bottom: 1rem;
+        }
+    .brand-logo-img {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(var(--primary-rgb), 0.6);
+            box-shadow: 0 0 25px rgba(var(--primary-rgb), 0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .brand-logo-img:hover {
+            transform: scale(1.05);
+        }
+
+.brand-logo-img-lg {
+    width: 56px !important;
+    height: 56px !important;
+    min-width: 56px !important;
+    max-width: 56px !important;
+    min-height: 56px !important;
+    max-height: 56px !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    aspect-ratio: 1 / 1 !important;
+    flex-shrink: 0 !important;
+    display: inline-block !important;
+    vertical-align: middle;
+    border: 2px solid rgba(249, 101, 1, 0.6) !important;
+    box-shadow: 0 0 25px rgba(249, 101, 1, 0.4) !important;
+    transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+    box-sizing: border-box !important;
+}
+
+.brand-logo-img-lg:hover {
+    transform: scale(1.05) !important;
+    box-shadow: 0 0 30px rgba(249, 101, 1, 0.55) !important;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--primary);
+    min-width: 0;
+    white-space: nowrap;
+    text-decoration: none;
+    flex: 0 1 auto;
+}
+
+.nav-brand > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+@media (max-width: 768px) {
+    .navbar-container {
+        height: 64px;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .nav-brand {
+        gap: 0.5rem;
+        font-size: 1.05rem;
+    }
+
+    .nav-brand .brand-logo-img {
+        width: 34px !important;
+        height: 34px !important;
+        min-width: 34px !important;
+        border-radius: 50% !important;
+    }
+
+    .nav-actions {
+        gap: 0.45rem;
+    }
+
+    .nav-actions .btn {
+        padding: 0.55rem 0.75rem;
+        font-size: 0.8rem;
+    }
+
+    .hero {
+        padding: 3rem 0 4rem;
+    }
+
+    .hero-title {
+        font-size: clamp(2rem, 8vw, 2.35rem);
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+
+    .hero-buttons {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+        max-width: 420px;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-actions .btn-primary[href="#fiyatlar"],
+    .nav-actions .btn-primary[href*="dashboard"] {
+        display: none;
+    }
+
+    .nav-actions .btn {
+        white-space: nowrap;
+    }
+
+    .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .grid-2,
+    .grid-3,
+    .grid-4 {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* NFC profile logo: işletme logosu her ekranda kontrollü kalır. */
+.nfc-avatar {
+    width: 96px !important;
+    height: 96px !important;
+    margin-bottom: 0.8rem !important;
+}
+
+.nfc-avatar img,
+.nfc-avatar-placeholder {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    border-radius: 24px !important;
+    object-fit: cover !important;
+}
+
+.nfc-profile-area {
+    overflow: hidden;
+}
+
+@media (max-width: 480px) {
+    .nfc-avatar {
+        width: 88px !important;
+        height: 88px !important;
+    }
+
+    .nfc-avatar img,
+    .nfc-avatar-placeholder {
+        border-radius: 22px !important;
+    }
+
+    .nfc-biz-title {
+        font-size: clamp(1.25rem, 5.5vw, 1.55rem) !important;
+        line-height: 1.2 !important;
+    }
+
+    .nfc-biz-desc {
+        max-width: 100%;
+    }
+
+    .nfc-actions-container {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+}
+
+@media (max-width: 360px) {
+    .nfc-avatar {
+        width: 80px !important;
+        height: 80px !important;
+    }
+
+    .nfc-btn {
+        min-height: 62px !important;
+    }
+
+    .nfc-btn-icon {
+        width: 38px !important;
+        height: 38px !important;
+        min-width: 38px !important;
+    }
+
+    .nfc-btn-title {
+        font-size: 13px !important;
+    }
+
+    .nfc-btn-description {
+        font-size: 9px !important;
+    }
+}
+
+/* Dokunmatik cihazlarda hover taşmaları engelle */
+@media (hover: none) and (pointer: coarse) {
+    .nfc-btn:hover,
+    .brand-logo-img:hover {
+        transform: none;
+        filter: none;
+    }
+}
+
+
+/* =========================================================
+   FINAL LOGO CONTAINMENT & RESPONSIVE SAFETY
+   Logo hiçbir durumda bulunduğu alanın dışına taşmaz,
+   hiçbir metnin veya butonun üzerine gelmez,
+   daima sol köşede dairesel rozet olarak durur.
+   ========================================================= */
+.nav-brand,
+.footer-brand,
+.sidebar-brand {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+}
+
+.nav-brand {
+    gap: 0.65rem;
+    flex-shrink: 0;
+    max-width: 55vw;
+}
+
+.brand-logo-img {
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    border: 2px solid rgba(249, 101, 1, 0.6) !important;
+    box-shadow: 0 0 15px rgba(249, 101, 1, 0.35) !important;
+    aspect-ratio: 1 / 1 !important;
+    flex-shrink: 0 !important;
+    display: inline-block !important;
+    box-sizing: border-box !important;
+}
+
+.nav-brand > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.footer-brand {
+    max-width: 100%;
+}
+
+.footer-brand > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@media (max-width: 880px) {
+    .nav-links {
+        display: none !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-brand {
+        max-width: 60vw;
+        gap: 0.5rem;
+        font-size: 1.05rem;
+    }
+
+    .brand-logo-img {
+        width: 34px !important;
+        height: 34px !important;
+        min-width: 34px !important;
+        max-width: 34px !important;
+        min-height: 34px !important;
+        max-height: 34px !important;
+        flex: 0 0 34px !important;
+        border-radius: 50% !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-brand {
+        max-width: 65vw;
+        gap: 0.45rem;
+    }
+
+    .nav-brand > span {
+        font-size: 0.95rem;
+    }
+
+    .brand-logo-img {
+        width: 30px !important;
+        height: 30px !important;
+        min-width: 30px !important;
+        max-width: 30px !important;
+        min-height: 30px !important;
+        max-height: 30px !important;
+        flex: 0 0 30px !important;
+        border-radius: 50% !important;
+    }
+}
+
+@media (max-width: 360px) {
+    .nav-brand {
+        max-width: 60vw;
+    }
+
+    .nav-brand > span {
+        font-size: 0.88rem;
+    }
+}

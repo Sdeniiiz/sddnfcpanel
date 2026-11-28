@@ -1,0 +1,7 @@
+RewriteEngine On
+
+RewriteRule ^t/([a-zA-Z0-9_-]+)/?$ t/index.php?code=$1 [QSA,L]
+
+Options -Indexes
+
+DirectoryIndex index.php
